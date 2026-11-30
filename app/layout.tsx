@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import "./globals.css";
+import Script from "next/script";
 
 // The portal's typeface — Poppins carries its whole "Crextio" look. Self-hosted by next/font
 // (no runtime CDN), exposed as --font-poppins and used as the primary sans in globals.css.
@@ -43,6 +44,12 @@ export default async function RootLayout({
           }}
         />
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        {/* The portal's slide bars, the one file every app of the portal uses: a wide table gets an
+            always-painted bar a mouse can drag, pinned to the window while the table runs past it.
+            Served by the portal on this same address, so there is no second copy to keep in step; in
+            a stand-alone dev run it is a 404 and nothing happens. lazyOnload: it writes class names,
+            so it must not run before hydration. */}
+        <Script src="/static/slidebar.js" strategy="lazyOnload" />
       </body>
     </html>
   );
