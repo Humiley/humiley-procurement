@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireRoles } from "@/lib/rbac";
 import { db } from "@/lib/db";
-import { decToString } from "@/lib/money";
+import { decToString, qtyToString } from "@/lib/money";
 import { PoForm, type PoFormLine, type PoFormOpt, type PoVendorContract } from "@/components/po/PoForm";
 
 /** §8: new PO — standalone, or prefilled from an APPROVED PR via ?fromPr=<id>. PURCHASER/ADMIN. */
@@ -58,7 +58,7 @@ export default async function NewPoPage(props: { searchParams: Promise<{ fromPr?
         itemId: l.itemId,
         description: l.item ? `${l.item.code} · ${l.item.nameEn}` : l.freeTextDescription || "",
         uomId: l.uomId,
-        qty: decToString(l.qty, 4) ?? "1",
+        qty: qtyToString(l.qty) ?? "1",
         unitPrice: decToString(l.estUnitPriceVnd, 2) ?? "0",
       }));
     }

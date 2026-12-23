@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Prisma } from "@prisma/client";
 import { requireRoles } from "@/lib/rbac";
 import { db } from "@/lib/db";
-import { decToString } from "@/lib/money";
+import { decToString, qtyToString } from "@/lib/money";
 import { InvoiceForm, type InvPoLine, type InvPoOpt } from "@/components/invoice/InvoiceForm";
 
 /** §9: new invoice — lines default from received-not-yet-invoiced at PO prices (?po=<id>). */
@@ -32,7 +32,7 @@ export default async function NewInvoicePage(props: { searchParams: Promise<{ po
           description: l.description,
           uom: l.uom.code,
           poPrice: decToString(l.unitPrice, 2) ?? "0",
-          toInvoice: decToString(new Prisma.Decimal(l.receivedQty).minus(l.invoicedQty), 4) ?? "0",
+          toInvoice: qtyToString(new Prisma.Decimal(l.receivedQty).minus(l.invoicedQty)) ?? "0",
         }))
         .filter((l) => Number(l.toInvoice) > 0);
     }
