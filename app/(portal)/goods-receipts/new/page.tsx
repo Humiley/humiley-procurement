@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Prisma } from "@prisma/client";
 import { requireRoles } from "@/lib/rbac";
 import { db } from "@/lib/db";
-import { decToString, formatQty } from "@/lib/money";
+import { formatQty, qtyToString } from "@/lib/money";
 import { GrnForm, type GrnPoLine, type GrnPoOpt } from "@/components/grn/GrnForm";
 
 /** §9: new GRN — pick an open PO (?po=<id>), outstanding quantities shown per line. */
@@ -54,7 +54,7 @@ export default async function NewGrnPage(props: { searchParams: Promise<{ po?: s
           description: l.description,
           uom: l.uom.code,
           ordered: formatQty(l.qty),
-          outstanding: decToString(new Prisma.Decimal(l.qty).minus(l.receivedQty), 4) ?? "0",
+          outstanding: qtyToString(new Prisma.Decimal(l.qty).minus(l.receivedQty)) ?? "0",
         }))
         .filter((l) => Number(l.outstanding) > 0);
     }

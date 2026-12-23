@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { requireUser, hasAnyRole } from "@/lib/rbac";
 import { db } from "@/lib/db";
-import { decToString } from "@/lib/money";
+import { decToString, qtyToString } from "@/lib/money";
 import { formatVnDateTime } from "@/lib/dates";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { ApprovalTimeline } from "@/components/shared/ApprovalTimeline";
@@ -62,7 +62,7 @@ export default async function GoodsIssueDetailPage(props: { params: Promise<{ id
     lineId: l.id,
     label: `${l.item.code} · ${l.item.nameEn}`,
     uom: l.uom.code,
-    requested: decToString(l.qtyRequested, 4) ?? "0",
+    requested: qtyToString(l.qtyRequested) ?? "0",
     onHand: onHand.get(l.itemId) ?? "0",
   }));
 

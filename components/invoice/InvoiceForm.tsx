@@ -110,7 +110,7 @@ export function InvoiceForm({
                   <tr key={l.poLineId} className="border-b border-line last:border-0">
                     <td className="px-3 py-2">{l.description}</td>
                     <td className="px-3 py-2">{l.uom}</td>
-                    <td className="px-3 py-2 text-right font-semibold tabular-nums text-navy">{l.toInvoice}</td>
+                    <td className="px-3 py-2 text-right font-semibold tabular-nums text-navy">{Number(l.toInvoice).toLocaleString("en-US", { maximumFractionDigits: 4 })}</td>
                     <td className="px-2 py-1.5"><input className={`${field} text-right`} value={rows[l.poLineId]?.qty ?? ""} onChange={(e) => setRows({ ...rows, [l.poLineId]: { ...rows[l.poLineId], qty: e.target.value } })} /></td>
                     <td className="px-2 py-1.5"><input className={`${field} text-right`} value={rows[l.poLineId]?.price ?? ""} onChange={(e) => setRows({ ...rows, [l.poLineId]: { ...rows[l.poLineId], price: e.target.value } })} /></td>
                   </tr>

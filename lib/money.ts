@@ -70,6 +70,13 @@ export function formatQty(v: Prisma.Decimal | string | number | null | undefined
   return d.toDecimalPlaces(4).toNumber().toLocaleString("en-US", { maximumFractionDigits: 4 });
 }
 
+/** A quantity as a plain string for a form field or a Client Component: at most 4dp, trailing zeros
+ *  dropped ("10", "2.5"), never "10.0000" — the column is Decimal(18,4), which toFixed(4) shows raw. */
+export function qtyToString(v: Prisma.Decimal | string | number | null | undefined): string | null {
+  if (v === null || v === undefined) return null;
+  return new Prisma.Decimal(v).toDecimalPlaces(4).toFixed();
+}
+
 /** Parse a user-typed money string ("1.234.567" or "1234567") into a Decimal. */
 export function parseVndInput(raw: string): Prisma.Decimal {
   const cleaned = raw.replace(/[^\d,-]/g, "").replace(/\./g, "").replace(",", ".");

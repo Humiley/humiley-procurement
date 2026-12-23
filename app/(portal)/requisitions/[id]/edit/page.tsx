@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { requireUser } from "@/lib/rbac";
 import { ymdVn } from "@/lib/dates";
 import { db } from "@/lib/db";
-import { decToString } from "@/lib/money";
+import { decToString, qtyToString } from "@/lib/money";
 import { PrForm, type CostCenterOpt, type ExistingPr } from "@/components/pr/PrForm";
 import type { CatalogItem, UomOpt, PrEditorLine } from "@/components/pr/PrLinesEditor";
 
@@ -59,7 +59,7 @@ export default async function EditRequisitionPage(props: { params: Promise<{ id:
       itemId: l.itemId ?? "",
       freeTextDescription: l.freeTextDescription ?? "",
       uomId: l.uomId,
-      qty: decToString(l.qty, 4)?.replace(/\.?0+$/, "") ?? "1",
+      qty: qtyToString(l.qty) ?? "1",
       unitPrice: decToString(l.estUnitPriceVnd, 0) ?? "",
       note: l.note ?? "",
       isCapex: l.isCapex,

@@ -107,7 +107,7 @@ export function GrnForm({
                     <td className="px-3 py-2">{l.description}</td>
                     <td className="px-3 py-2">{l.uom}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{l.ordered}</td>
-                    <td className="px-3 py-2 text-right font-semibold tabular-nums text-navy">{l.outstanding}</td>
+                    <td className="px-3 py-2 text-right font-semibold tabular-nums text-navy">{Number(l.outstanding).toLocaleString("en-US", { maximumFractionDigits: 4 })}</td>
                     <td className="px-2 py-1.5">
                       <input
                         className={`${field} text-right`}
